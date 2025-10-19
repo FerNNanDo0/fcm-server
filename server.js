@@ -1,16 +1,16 @@
 import express from "express";
 import fetch from "node-fetch";
 import jwt from "jsonwebtoken";
-import fs from "fs";
 
 const app = express();
 app.use(express.json());
 
 const PROJECT_ID = process.env.PROJECT_ID;
-const SERVICE_ACCOUNT_PATH = "./service-account.json";
+
+// 🔐 Lê o JSON do service account direto da variável de ambiente
+const serviceAccount = JSON.parse(process.env.FIREBASE_CREDENTIALS);
 
 function getAccessToken() {
-  const serviceAccount = JSON.parse(fs.readFileSync(SERVICE_ACCOUNT_PATH));
   const now = Math.floor(Date.now() / 1000);
   const payload = {
     iss: serviceAccount.client_email,
