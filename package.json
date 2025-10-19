@@ -1,0 +1,14 @@
+{
+  "name": "fcm-server",
+  "version": "1.0.0",
+  "description": "Servidor para envio de notificações FCM via HTTP v1",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.21.1",
+    "node-fetch": "^3.3.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
