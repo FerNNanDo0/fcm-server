@@ -41,7 +41,7 @@ app.post("/send", async (req, res) => {
 
     const message = {
       message: {
-        topic: topic || "novo_anuncio",
+        topic: topic || "Novo anuncio",
         notification: { title, body },
       },
     };
