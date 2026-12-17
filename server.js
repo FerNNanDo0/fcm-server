@@ -58,8 +58,11 @@ app.post("/send", async (req, res) => {
       }
     );
 
-    const data = await response.json();
-    res.status(200).json(data);
+    if(response.ok){
+      const data = await response.json();
+      res.status(200).json(data);
+    }
+    
   } catch (error) {
     console.error("Erro:", error);
     res.status(500).json({ error: error.message });
